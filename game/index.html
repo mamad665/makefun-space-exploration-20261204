@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Drift — a survey expedition</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Lantern Drift: fly the survey ship ISV Lantern between seven planets, scan and survey them, recover three relics before sol 40"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="gauge"><span class="gauge-label">FUEL</span><div class="bar"><div id="fuel-fill" class="bar-fill"></div></div><b id="fuel-num">100</b></div>
+    <div class="gauge"><span class="gauge-label">HULL</span><div class="bar"><div id="hull-fill" class="bar-fill"></div></div><b id="hull-num">100</b></div>
+    <div class="chip">SCRIP <b id="scrip-num">60</b></div>
+    <div class="chip">SAMPLES <b id="samples-num">0/12</b></div>
+    <div class="chip">SOL <b id="sol-num">1/40</b></div>
+    <div class="chip">MAPPED <b id="mapped-num">0/7</b></div>
+    <div class="chip">RELICS <b id="relics-num">0/3</b></div>
+    <div class="chip">SPEED <b id="speed-num">0 u/s</b></div>
+  </div>
+
+  <aside id="side">
+    <section>
+      <h3>COURSE</h3>
+      <div id="course-body"><p class="dim">No course plotted. Click a planet or station.</p></div>
+    </section>
+    <section>
+      <h3>CONTRACTS</h3>
+      <div id="contracts-body"></div>
+    </section>
+    <section>
+      <h3>EXPEDITION LOG</h3>
+      <div id="log-body"></div>
+    </section>
+    <section>
+      <h3>KESTREL REACH</h3>
+      <canvas id="minimap" width="240" height="178"></canvas>
+    </section>
+  </aside>
+
+  <div id="prompt"></div>
+  <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+  <div id="panel"></div>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="title-card">
+    <p class="title-kicker">ISV LANTERN · KESTREL REACH SURVEY CHARTER</p>
+    <h1>LANTERN DRIFT</h1>
+    <p class="title-sub">A survey expedition among seven unmapped worlds.</p>
+    <p class="title-goal">Map all <b>7 planets</b> (scan + survey) and recover <b>3 relics</b> before <b>sol 40</b>.
+    Fuel and hull are finite, far worlds pay more, and every route is a wager. Score = scrip + cargo + 25 per world + 60 per relic − 2 per sol.</p>
+    <div class="title-controls">
+      <span><b>W / ↑</b> thrust</span><span><b>A D / ← →</b> turn</span><span><b>S / ↓</b> retro brake</span>
+      <span><b>Click</b> plot course</span><span><b>E</b> orbit panel / dock</span><span><b>1–6</b> panel actions</span>
+      <span><b>T</b> rescue tow</span><span><b>P</b> pause</span><span><b>M</b> mute</span>
+    </div>
+    <p class="title-start">Press <b>Enter</b> to launch</p>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay">
+  <div class="title-card">
+    <h1 id="end-title">EXPEDITION OVER</h1>
+    <p id="end-reason" class="title-sub"></p>
+    <div id="end-rows"></div>
+    <p id="end-relics"></p>
+    <h3>Last entries</h3>
+    <div id="end-log"></div>
+    <p class="title-start">Press <b>R</b> to fly again</p>
+  </div>
+</div>
+
+<div id="pause-screen" class="overlay">
+  <div class="title-card">
+    <h1>PAUSED</h1>
+    <p class="title-sub">The Lantern holds station. Press P to resume.</p>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
